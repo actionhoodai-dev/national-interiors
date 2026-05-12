@@ -1,49 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #0B1120; /* Deep Navy Charcoal */
+  --secondary: #1E293B;
+  --accent: #D4AF37; /* Brushed Brass / Gold */
+  --accent-light: #E5C76B;
+  --bronze: #8E6D3E;
+  --beige: #F8FAFC;
+  --white: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --whatsapp: #25D366;
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html, body {
+    @apply max-w-full overflow-x-hidden bg-white text-[#0B1120] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif leading-tight;
+  }
+
+  p {
+    @apply leading-relaxed text-slate-600;
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@layer components {
+  .glass {
+    @apply bg-white/80 backdrop-blur-2xl border-b border-black/5;
   }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-[#D4AF37] to-[#8E6D3E];
+  }
+
+  .section-padding {
+    @apply py-24 px-[5%] md:py-32;
+  }
+
+  .container {
+    @apply max-w-[1400px] mx-auto w-full;
+  }
+
+  .architectural-grid {
+    background-image: linear-gradient(rgba(11, 17, 32, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 17, 32, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Diamond Pattern Utility */
+  .diamond-bg {
+    background-color: #0B1120;
+    background-image: 
+      linear-gradient(30deg, #0f172a 12%, transparent 12.5%, transparent 87%, #0f172a 87.5%, #0f172a),
+      linear-gradient(150deg, #0f172a 12%, transparent 12.5%, transparent 87%, #0f172a 87.5%, #0f172a),
+      linear-gradient(30deg, #0f172a 12%, transparent 12.5%, transparent 87%, #0f172a 87.5%, #0f172a),
+      linear-gradient(150deg, #0f172a 12%, transparent 12.5%, transparent 87%, #0f172a 87.5%, #0f172a),
+      linear-gradient(60deg, #1e293b 25%, transparent 25.5%, transparent 75%, #1e293b 75%, #1e293b),
+      linear-gradient(60deg, #1e293b 25%, transparent 25.5%, transparent 75%, #1e293b 75%, #1e293b);
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+  }
+
+  .btn-premium {
+    @apply px-10 py-5 bg-primary text-white text-[10px] tracking-[0.3em] uppercase font-bold hover:bg-accent transition-all duration-500 shadow-xl;
+  }
+
+  .btn-glass {
+    @apply px-10 py-5 border border-white/20 text-white text-[10px] tracking-[0.3em] uppercase font-bold hover:bg-white hover:text-primary transition-all duration-500;
+  }
+}
+
+/* Lenis Smooth Scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0B1120;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
 }
