@@ -4,6 +4,7 @@ import SmoothScroll from "./components/SmoothScroll";
 import Loader from "./components/Loader";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nationalinteriors.com"),
   title: "National Interiors | Premium Interior & UPVC Solutions",
   description: "Elevate your space with National Interiors. Expert UPVC windows, doors, modular kitchens, and custom interior design solutions since 2016. Located in Kattumannarkoil, Tamil Nadu.",
   keywords: ["National Interiors", "UPVC Windows Kattumannarkoil", "Interior Designer Tamil Nadu", "Modular Kitchen", "UPVC Doors", "Aluminium Doors", "Toughened Glass Works"],

@@ -26,7 +26,7 @@ export default function Loader() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center relative z-10"
           >
-            <span className="text-4xl md:text-5xl font-serif tracking-[0.3em] uppercase mb-6">National</span>
+            <span className="text-2xl md:text-4xl font-serif tracking-[0.2em] md:tracking-[0.3em] uppercase mb-6 text-center whitespace-nowrap">National Interiors</span>
             <div className="w-32 h-[1px] bg-white/20 mb-6 relative overflow-hidden">
               <motion.div 
                 initial={{ left: '-100%' }}

@@ -40,9 +40,11 @@ export default function Navbar() {
       {/* Main Navigation Bar */}
       <nav 
         className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${
-          isScrolled 
-            ? 'py-4 bg-white/90 backdrop-blur-md shadow-lg' 
-            : 'py-6 bg-transparent'
+          isScrolled ? 'py-4' : 'py-6'
+        } ${
+          isScrolled && !isMobileMenuOpen 
+            ? 'bg-white/90 backdrop-blur-md shadow-lg' 
+            : 'bg-transparent'
         }`}
       >
         <div className="container px-5 flex justify-between items-center">
@@ -109,7 +111,9 @@ export default function Navbar() {
                 transitionDelay: isMobileMenuOpen ? `${index * 100}ms` : '0ms',
                 opacity: isMobileMenuOpen ? 1 : 0,
                 transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(20px)',
-                transition: 'all 0.5s ease-out'
+                transitionProperty: 'all',
+                transitionDuration: '0.5s',
+                transitionTimingFunction: 'ease-out'
               }}
             >
               {link.name}
@@ -125,7 +129,9 @@ export default function Navbar() {
               transitionDelay: isMobileMenuOpen ? `${navLinks.length * 100}ms` : '0ms',
               opacity: isMobileMenuOpen ? 1 : 0,
               transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.5s ease-out'
+              transitionProperty: 'all',
+              transitionDuration: '0.5s',
+              transitionTimingFunction: 'ease-out'
             }}
           >
             Start Project

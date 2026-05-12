@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
           exit={{ scale: 0, opacity: 0, y: 20 }}
           whileHover={{ scale: 1.1, rotate: 5 }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-10 right-10 z-[200] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] overflow-hidden"
+          className="fixed bottom-10 right-10 z-[80] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] overflow-hidden"
         >
           {/* Pulse effect */}
           <motion.div
